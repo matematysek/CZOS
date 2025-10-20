@@ -1,0 +1,14 @@
+##grflangid 0x01
+
+# General GRF strings
+STR_GRF_NAME:CZOS
+STR_GRF_DESC:Set of Czech themed objects. BETA 0.1.0
+STR_GRF_URL:https://github.com/matematysek/CZOS
+
+# Parameters
+STR_PAR_REMOVE_NAME:Remove only by demolishing
+STR_PAR_REMOVE_DESC:{GOLD}If enabled, only the demolish tool can be used to remove an object.
+
+STR_CZOS:Czech Object Set - Shelters
+STR_OBJ_zast_drevo:Wooden halt shelter
+STR_OBJ_zast_plech:Metal sheet halt shelter

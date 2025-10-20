@@ -1,0 +1,170 @@
+grf {
+	grfid: "MG51";
+	name: string(STR_GRF_NAME);
+	desc: string(STR_GRF_DESC);
+	url:  string(STR_GRF_URL);
+	version: 0;
+	min_compatible_version: 0;
+	param 0 {
+		param_remove {
+			name:      string(STR_PAR_REMOVE_NAME);
+			desc:      string(STR_PAR_REMOVE_DESC);
+			type:      bool;
+			def_value: 0;
+		}
+	}
+}
+
+// GROUND
+spriteset (spriteset_empty, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/empty_pixel.png") {[0, 0, 1, 1, 0, 0]}
+
+
+
+// zast_drevo
+spriteset(spriteset_zast_drevo_a_0_0, "gfx/zast_drevo.png") {[ 0, 0, 64, 85, -31, -54 ]}
+spriteset(spriteset_zast_drevo_a_menu, "gfx/zast_drevo.png") {[ 0, 0, 64, 85, -32, -70 ]}
+spriteset(spriteset_zast_drevo_b_0_0, "gfx/zast_drevo.png") {[ 0, 0, 64, 85, -31, -54 ]}
+spriteset(spriteset_zast_drevo_b_menu, "gfx/zast_drevo.png") {[ 0, 0, 64, 85, -32, -70 ]}
+spriteset(spriteset_zast_drevo_c_0_0, "gfx/zast_drevo.png") {[ 0, 0, 64, 85, -31, -54 ]}
+spriteset(spriteset_zast_drevo_c_menu, "gfx/zast_drevo.png") {[ 0, 0, 64, 85, -32, -70 ]}
+spriteset(spriteset_zast_drevo_d_0_0, "gfx/zast_drevo.png") {[ 0, 0, 64, 85, -31, -54 ]}
+spriteset(spriteset_zast_drevo_d_menu, "gfx/zast_drevo.png") {[ 0, 0, 64, 85, -32, -70 ]}
+
+spritelayout spritelayout_zast_drevo_a_0_0 {
+    ground { sprite: GROUNDSPRITE_NORMAL; }
+    building { sprite: spriteset_zast_drevo_a_0_0(); zextent: 250; } }
+spritelayout spritelayout_zast_drevo_a_menu { ground { sprite: spriteset_empty; } building { sprite: spriteset_zast_drevo_a_menu; } }
+spritelayout spritelayout_zast_drevo_b_0_0 {
+    ground { sprite: GROUNDSPRITE_NORMAL; }
+    building { sprite: spriteset_zast_drevo_b_0_0(); zextent: 250; } }
+spritelayout spritelayout_zast_drevo_b_menu { ground { sprite: spriteset_empty; } building { sprite: spriteset_zast_drevo_b_menu; } }
+spritelayout spritelayout_zast_drevo_c_0_0 {
+    ground { sprite: GROUNDSPRITE_NORMAL; }
+    building { sprite: spriteset_zast_drevo_c_0_0(); zextent: 250; } }
+spritelayout spritelayout_zast_drevo_c_menu { ground { sprite: spriteset_empty; } building { sprite: spriteset_zast_drevo_c_menu; } }
+spritelayout spritelayout_zast_drevo_d_0_0 {
+    ground { sprite: GROUNDSPRITE_NORMAL; }
+    building { sprite: spriteset_zast_drevo_d_0_0(); zextent: 250; } }
+spritelayout spritelayout_zast_drevo_d_menu { ground { sprite: spriteset_empty; } building { sprite: spriteset_zast_drevo_d_menu; } }
+
+switch(FEAT_OBJECTS, SELF, switch_spritelayout_zast_drevo_a, relative_pos) {
+    relative_coord(0, 0): spritelayout_zast_drevo_a_0_0;
+}
+switch(FEAT_OBJECTS, SELF, switch_spritelayout_zast_drevo_b, relative_pos) {
+    relative_coord(0, 0): spritelayout_zast_drevo_b_0_0;
+}
+switch(FEAT_OBJECTS, SELF, switch_spritelayout_zast_drevo_c, relative_pos) {
+    relative_coord(0, 0): spritelayout_zast_drevo_c_0_0;
+}
+switch(FEAT_OBJECTS, SELF, switch_spritelayout_zast_drevo_d, relative_pos) {
+    relative_coord(0, 0): spritelayout_zast_drevo_d_0_0;
+}
+
+switch (FEAT_OBJECTS, SELF, switch_zast_drevo_views, [view]) {
+    0: switch_spritelayout_zast_drevo_a;
+    1: switch_spritelayout_zast_drevo_b;
+    2: switch_spritelayout_zast_drevo_c;
+    3: switch_spritelayout_zast_drevo_d;
+}
+switch (FEAT_OBJECTS, SELF, switch_zast_drevo_menu, [view]) {
+    0: spritelayout_zast_drevo_a_menu;
+    1: spritelayout_zast_drevo_b_menu;
+    2: spritelayout_zast_drevo_c_menu;
+    3: spritelayout_zast_drevo_d_menu;
+}
+
+item (FEAT_OBJECTS, object_zast_drevo) {
+	property {
+		class:                  "CZOS";
+		classname:              string(STR_CZOS);
+		name:                   string(STR_OBJ_zast_drevo);
+		climates_available:     ALL_CLIMATES;
+		size:                   [1, 1];
+		build_cost_multiplier:  2;
+		remove_cost_multiplier: 2;
+		introduction_date:      0x00000000;
+		end_of_life_date:       0xFFFFFFFF;
+		object_flags:           param_remove == 0 ? bitmask(OBJ_FLAG_ANYTHING_REMOVE, OBJ_FLAG_ON_WATER) : bitmask(OBJ_FLAG_ON_WATER);
+		height:                 8;
+		num_views:              4;
+	}
+	graphics {
+		default:         switch_zast_drevo_views;
+		purchase:        switch_zast_drevo_menu;
+	}
+}
+
+
+// zast_plech
+spriteset(spriteset_zast_plech_a_0_0, "gfx/zast_plech.png") {[ 0, 0, 64, 85, -31, -54 ]}
+spriteset(spriteset_zast_plech_a_menu, "gfx/zast_plech.png") {[ 0, 0, 64, 85, -32, -70 ]}
+spriteset(spriteset_zast_plech_b_0_0, "gfx/zast_plech.png") {[ 0, 0, 64, 85, -31, -54 ]}
+spriteset(spriteset_zast_plech_b_menu, "gfx/zast_plech.png") {[ 0, 0, 64, 85, -32, -70 ]}
+spriteset(spriteset_zast_plech_c_0_0, "gfx/zast_plech.png") {[ 0, 0, 64, 85, -31, -54 ]}
+spriteset(spriteset_zast_plech_c_menu, "gfx/zast_plech.png") {[ 0, 0, 64, 85, -32, -70 ]}
+spriteset(spriteset_zast_plech_d_0_0, "gfx/zast_plech.png") {[ 0, 0, 64, 85, -31, -54 ]}
+spriteset(spriteset_zast_plech_d_menu, "gfx/zast_plech.png") {[ 0, 0, 64, 85, -32, -70 ]}
+
+spritelayout spritelayout_zast_plech_a_0_0 {
+    ground { sprite: GROUNDSPRITE_NORMAL; }
+    building { sprite: spriteset_zast_plech_a_0_0(); zextent: 250; } }
+spritelayout spritelayout_zast_plech_a_menu { ground { sprite: spriteset_empty; } building { sprite: spriteset_zast_plech_a_menu; } }
+spritelayout spritelayout_zast_plech_b_0_0 {
+    ground { sprite: GROUNDSPRITE_NORMAL; }
+    building { sprite: spriteset_zast_plech_b_0_0(); zextent: 250; } }
+spritelayout spritelayout_zast_plech_b_menu { ground { sprite: spriteset_empty; } building { sprite: spriteset_zast_plech_b_menu; } }
+spritelayout spritelayout_zast_plech_c_0_0 {
+    ground { sprite: GROUNDSPRITE_NORMAL; }
+    building { sprite: spriteset_zast_plech_c_0_0(); zextent: 250; } }
+spritelayout spritelayout_zast_plech_c_menu { ground { sprite: spriteset_empty; } building { sprite: spriteset_zast_plech_c_menu; } }
+spritelayout spritelayout_zast_plech_d_0_0 {
+    ground { sprite: GROUNDSPRITE_NORMAL; }
+    building { sprite: spriteset_zast_plech_d_0_0(); zextent: 250; } }
+spritelayout spritelayout_zast_plech_d_menu { ground { sprite: spriteset_empty; } building { sprite: spriteset_zast_plech_d_menu; } }
+
+switch(FEAT_OBJECTS, SELF, switch_spritelayout_zast_plech_a, relative_pos) {
+    relative_coord(0, 0): spritelayout_zast_plech_a_0_0;
+}
+switch(FEAT_OBJECTS, SELF, switch_spritelayout_zast_plech_b, relative_pos) {
+    relative_coord(0, 0): spritelayout_zast_plech_b_0_0;
+}
+switch(FEAT_OBJECTS, SELF, switch_spritelayout_zast_plech_c, relative_pos) {
+    relative_coord(0, 0): spritelayout_zast_plech_c_0_0;
+}
+switch(FEAT_OBJECTS, SELF, switch_spritelayout_zast_plech_d, relative_pos) {
+    relative_coord(0, 0): spritelayout_zast_plech_d_0_0;
+}
+
+switch (FEAT_OBJECTS, SELF, switch_zast_plech_views, [view]) {
+    0: switch_spritelayout_zast_plech_a;
+    1: switch_spritelayout_zast_plech_b;
+    2: switch_spritelayout_zast_plech_c;
+    3: switch_spritelayout_zast_plech_d;
+}
+switch (FEAT_OBJECTS, SELF, switch_zast_plech_menu, [view]) {
+    0: spritelayout_zast_plech_a_menu;
+    1: spritelayout_zast_plech_b_menu;
+    2: spritelayout_zast_plech_c_menu;
+    3: spritelayout_zast_plech_d_menu;
+}
+
+item (FEAT_OBJECTS, object_zast_plech) {
+	property {
+		class:                  "CZOS";
+		classname:              string(STR_CZOS);
+		name:                   string(STR_OBJ_zast_plech);
+		climates_available:     ALL_CLIMATES;
+		size:                   [1, 1];
+		build_cost_multiplier:  2;
+		remove_cost_multiplier: 2;
+		introduction_date:      0x00000000;
+		end_of_life_date:       0xFFFFFFFF;
+		object_flags:           param_remove == 0 ? bitmask(OBJ_FLAG_ANYTHING_REMOVE, OBJ_FLAG_ON_WATER) : bitmask(OBJ_FLAG_ON_WATER);
+		height:                 8;
+		num_views:              4;
+	}
+	graphics {
+		default:         switch_zast_plech_views;
+		purchase:        switch_zast_plech_menu;
+	}
+}
